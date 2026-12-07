@@ -1,0 +1,16 @@
+{
+  "name": "tailless-github-publish",
+  "version": "0.1.0",
+  "description": "Zero-dependency static HTML compiler and GitHub Pages publisher for tailless content-graph/0.1 workspaces",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "tailless-publish": "./bin/tailless-publish.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

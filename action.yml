@@ -1,0 +1,58 @@
+name: tailless-github-publish
+description: Compile a tailless content-graph/0.1 folder into static HTML for GitHub Pages
+inputs:
+  content-dir:
+    description: Path to content-graph/0.1 JSON documents
+    required: false
+    default: content
+  out-dir:
+    description: Output directory for compiled static site
+    required: false
+    default: dist
+  site-theme-dir:
+    description: Optional path to a site-theme/0.1 directory
+    required: false
+    default: ""
+  editor-theme:
+    description: Optional path to a tail-editor-theme/0.1 JSON file
+    required: false
+    default: ""
+  base-path:
+    description: URL base path (for project Pages such as /tailless-website)
+    required: false
+    default: ""
+  site-url:
+    description: Canonical site origin for sitemap.xml (for example https://jcklpe.github.io)
+    required: false
+    default: ""
+  node-version:
+    description: Node.js version to setup
+    required: false
+    default: "24"
+runs:
+  using: composite
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+    - name: Compile tailless content graph
+      shell: bash
+      run: |
+        args=(
+          --content "${{ inputs.content-dir }}"
+          --out "${{ inputs.out-dir }}"
+        )
+        if [ -n "${{ inputs.site-theme-dir }}" ]; then
+          args+=(--site-theme "${{ inputs.site-theme-dir }}")
+        fi
+        if [ -n "${{ inputs.editor-theme }}" ]; then
+          args+=(--editor-theme "${{ inputs.editor-theme }}")
+        fi
+        if [ -n "${{ inputs.base-path }}" ]; then
+          args+=(--base-path "${{ inputs.base-path }}")
+        fi
+        if [ -n "${{ inputs.site-url }}" ]; then
+          args+=(--site-url "${{ inputs.site-url }}")
+        fi
+        node "${{ github.action_path }}/bin/tailless-publish.mjs" "${args[@]}"
