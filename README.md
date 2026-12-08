@@ -1,5 +1,7 @@
 # tailless-github-publish
 
+![Tailless GitHub Publish](assets/readme-banner.png)
+
 Zero-dependency static site compiler and GitHub Action for turning any `content-graph/0.1` workspace (plus optional `site-theme/0.1` and `tail-editor-theme/0.1`) into clean semantic HTML, CSS, copied media, `404.html`, and `sitemap.xml` for GitHub Pages.
 
 ## Local CLI Usage
